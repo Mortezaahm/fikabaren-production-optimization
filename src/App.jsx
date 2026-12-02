@@ -1,17 +1,19 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, lazy, Suspense } from "react";
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PromoBanner from "./components/PromoBanner";
 import CookieBanner from "./components/CookieBanner";
-import Home from "./pages/Home";
-import Menu from "./pages/Menu";
-import Product from "./pages/Product";
-import Contact from "./pages/Contact";
-import Cart from "./pages/Cart";
-import NotFound from "./pages/NotFound";
 
+// lazy-loaded pages for code splitting
+const Home = lazy(() => import("./pages/Home"));
+const Menu = lazy(() => import("./pages/Menu"));
+const Product = lazy(() => import("./pages/Product"));
 const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Cart = lazy(() => import("./pages/Cart"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
   const location = useLocation();
@@ -26,29 +28,25 @@ export default function App() {
     <div className="app">
       <PromoBanner />
       <Header />
+
       <div className="content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/meny" element={<Menu />} />
-          <Route path="/meny/:id" element={<Product />} />
-          <Route
-            path="/om-oss"
-            element={
-              <Suspense
-                fallback={
-                  <div className="page" role="status">
-                    Laddar Sidan...
-                  </div>
-                }
-              >
-                <About />
-              </Suspense>
-            }
-          />
-          <Route path="/kontakt" element={<Contact />} />
-          <Route path="/varukorg" element={<Cart />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense
+          fallback={
+            <div className="page" role="status">
+              Laddar sidan...
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/meny" element={<Menu />} />
+            <Route path="/meny/:id" element={<Product />} />
+            <Route path="/om-oss" element={<About />} />
+            <Route path="/kontakt" element={<Contact />} />
+            <Route path="/varukorg" element={<Cart />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </div>
       <Footer />
       <CookieBanner />
