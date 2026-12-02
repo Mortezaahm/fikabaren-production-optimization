@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
             Sonda({
               gzip: true,
               brotli: true,
+              deep: true,
             }),
           ]
         : []),
