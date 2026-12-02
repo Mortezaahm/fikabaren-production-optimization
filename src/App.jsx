@@ -1,24 +1,26 @@
-import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
-import Header from './components/Header'
-import Footer from './components/Footer'
-import PromoBanner from './components/PromoBanner'
-import CookieBanner from './components/CookieBanner'
-import Home from './pages/Home'
-import Menu from './pages/Menu'
-import Product from './pages/Product'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Cart from './pages/Cart'
-import NotFound from './pages/NotFound'
+import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, lazy, Suspense } from "react";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import PromoBanner from "./components/PromoBanner";
+import CookieBanner from "./components/CookieBanner";
+import Home from "./pages/Home";
+import Menu from "./pages/Menu";
+import Product from "./pages/Product";
+import Contact from "./pages/Contact";
+import Cart from "./pages/Cart";
+import NotFound from "./pages/NotFound";
+
+const About = lazy(() => import("./pages/About"));
 
 export default function App() {
-  const location = useLocation()
+  const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-    if (window.FikaTracker) window.FikaTracker.track('navigate', { path: location.pathname })
-  }, [location.pathname])
+    window.scrollTo(0, 0);
+    if (window.FikaTracker)
+      window.FikaTracker.track("navigate", { path: location.pathname });
+  }, [location.pathname]);
 
   return (
     <div className="app">
@@ -29,7 +31,20 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/meny" element={<Menu />} />
           <Route path="/meny/:id" element={<Product />} />
-          <Route path="/om-oss" element={<About />} />
+          <Route
+            path="/om-oss"
+            element={
+              <Suspense
+                fallback={
+                  <div className="page" role="status">
+                    Laddar Sidan...
+                  </div>
+                }
+              >
+                <About />
+              </Suspense>
+            }
+          />
           <Route path="/kontakt" element={<Contact />} />
           <Route path="/varukorg" element={<Cart />} />
           <Route path="*" element={<NotFound />} />
@@ -38,5 +53,5 @@ export default function App() {
       <Footer />
       <CookieBanner />
     </div>
-  )
+  );
 }
