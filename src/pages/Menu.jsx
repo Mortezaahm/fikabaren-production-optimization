@@ -1,31 +1,38 @@
-import { useCallback, useState } from 'react'
-import _ from 'lodash'
-import ProductCard from '../components/ProductCard'
-import products, { categories } from '../data/products'
+import { useCallback, useState } from "react";
+import { debounce, groupBy, reverse, sortBy } from "lodash-es";
+import ProductCard from "../components/ProductCard";
+import products, { categories } from "../data/products";
 
 export default function Menu() {
-  const [query, setQuery] = useState('')
-  const [input, setInput] = useState('')
-  const [category, setCategory] = useState('alla')
-  const [sort, setSort] = useState('popular')
+  const [query, setQuery] = useState("");
+  const [input, setInput] = useState("");
+  const [category, setCategory] = useState("alla");
+  const [sort, setSort] = useState("popular");
 
-  const updateQuery = useCallback(_.debounce((q) => setQuery(q), 250), [])
+  const updateQuery = useCallback(
+    debounce((q) => setQuery(q), 250),
+    [],
+  );
 
   let filtered = products.filter(
     (p) =>
-      (category === 'alla' || p.category === category) &&
-      (p.name.toLowerCase().includes(query.toLowerCase()) || p.description.toLowerCase().includes(query.toLowerCase()))
-  )
-  if (sort === 'price-asc') filtered = _.sortBy(filtered, 'price')
-  if (sort === 'price-desc') filtered = _.reverse(_.sortBy(filtered, 'price'))
-  if (sort === 'popular') filtered = _.sortBy(filtered, (p) => (p.popular ? 0 : 1))
+      (category === "alla" || p.category === category) &&
+      (p.name.toLowerCase().includes(query.toLowerCase()) ||
+        p.description.toLowerCase().includes(query.toLowerCase())),
+  );
+  if (sort === "price-asc") filtered = sortBy(filtered, "price");
+  if (sort === "price-desc") filtered = reverse(sortBy(filtered, "price"));
+  if (sort === "popular")
+    filtered = sortBy(filtered, (p) => (p.popular ? 0 : 1));
 
-  const grouped = _.groupBy(filtered, 'category')
+  const grouped = groupBy(filtered, "category");
 
   return (
     <div className="page">
       <div className="page-title">Vår meny</div>
-      <p className="muted">Allt bakas på plats varje morgon. Fråga personalen om allergener.</p>
+      <p className="muted">
+        Allt bakas på plats varje morgon. Fråga personalen om allergener.
+      </p>
 
       <div className="filters">
         <input
@@ -33,8 +40,8 @@ export default function Menu() {
           placeholder="Sök bland bakverk och drycker..."
           value={input}
           onChange={(e) => {
-            setInput(e.target.value)
-            updateQuery(e.target.value)
+            setInput(e.target.value);
+            updateQuery(e.target.value);
           }}
         />
         <select value={sort} onChange={(e) => setSort(e.target.value)}>
@@ -45,9 +52,13 @@ export default function Menu() {
       </div>
 
       <div className="chips">
-        {['alla', ...Object.keys(categories)].map((c) => (
-          <div key={c} className={`chip ${category === c ? 'chip-active' : ''}`} onClick={() => setCategory(c)}>
-            {c === 'alla' ? 'Alla' : categories[c]}
+        {["alla", ...Object.keys(categories)].map((c) => (
+          <div
+            key={c}
+            className={`chip ${category === c ? "chip-active" : ""}`}
+            onClick={() => setCategory(c)}
+          >
+            {c === "alla" ? "Alla" : categories[c]}
           </div>
         ))}
       </div>
@@ -65,5 +76,5 @@ export default function Menu() {
         </div>
       ))}
     </div>
-  )
+  );
 }
