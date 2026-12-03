@@ -22,3 +22,5 @@ __MACOSX/
 
 dist-analysis/
 .sonda/
+
+/src/data/generated/

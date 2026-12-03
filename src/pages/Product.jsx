@@ -1,9 +1,10 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { filter, find, meanBy, orderBy, round, sampleSize } from "lodash-es";
+import { filter, find, sampleSize } from "lodash-es";
 import products, { categories } from "../data/products";
-import reviews from "../data/reviews.json";
 import { useCart } from "../context/CartContext";
 import { formatPrice } from "../utils/format";
+import { loadProductReviews } from "../utils/reviewData";
 import ReviewList from "../components/ReviewList";
 import ProductCard from "../components/ProductCard";
 import Icon from "../components/Icon";
@@ -11,7 +12,48 @@ import Icon from "../components/Icon";
 export default function Product() {
   const { id } = useParams();
   const { add } = useCart();
+
   const product = find(products, { id });
+
+  const [reviewData, setReviewData] = useState(null);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+  const [reviewError, setReviewError] = useState(false);
+
+  useEffect(() => {
+    if (!product) {
+      return;
+    }
+
+    const controller = new AbortController();
+    let cancelled = false;
+
+    setReviewData(null);
+    setReviewsLoading(true);
+    setReviewError(false);
+
+    loadProductReviews(id, controller.signal)
+      .then((data) => {
+        if (!cancelled) {
+          setReviewData(data);
+        }
+      })
+      .catch((error) => {
+        if (!cancelled && error.name !== "AbortError") {
+          console.error("Could not load product reviews:", error);
+          setReviewError(true);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setReviewsLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [id, product]);
 
   if (!product) {
     return (
@@ -22,16 +64,16 @@ export default function Product() {
     );
   }
 
-  const productReviews = orderBy(
-    filter(reviews, { productId: id }),
-    ["date"],
-    ["desc"],
-  );
-  const avg = round(meanBy(productReviews, "rating"), 1);
   const related = sampleSize(
-    filter(products, (p) => p.category === product.category && p.id !== id),
+    filter(
+      products,
+      (item) => item.category === product.category && item.id !== id,
+    ),
     3,
   );
+
+  const reviewCount = reviewData?.count ?? 0;
+  const averageRating = reviewData?.averageRating ?? 0;
 
   return (
     <div className="page">
@@ -43,8 +85,12 @@ export default function Product() {
         <div className="product-info">
           <div className="page-title">{product.name}</div>
           <div className="muted">
-            {categories[product.category]} · ★ {avg} ({productReviews.length}{" "}
-            omdömen)
+            {categories[product.category]} ·{" "}
+            {reviewsLoading
+              ? "Laddar omdömen..."
+              : reviewError
+                ? "Omdömen kunde inte laddas"
+                : `★ ${averageRating} (${reviewCount} omdömen)`}
           </div>
           <p className="product-desc">{product.description}</p>
           <div className="price big">{formatPrice(product.price)}</div>
@@ -63,8 +109,8 @@ export default function Product() {
         <div className="section">
           <h5>Du kanske också gillar</h5>
           <div className="grid">
-            {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {related.map((item) => (
+              <ProductCard key={item.id} product={item} />
             ))}
           </div>
         </div>
@@ -72,7 +118,22 @@ export default function Product() {
 
       <div className="section">
         <h5>Omdömen</h5>
-        <ReviewList reviews={productReviews.slice(0, 5)} />
+
+        {reviewsLoading && (
+          <p className="muted" role="status">
+            Laddar omdömen...
+          </p>
+        )}
+
+        {reviewError && (
+          <p className="muted" role="alert">
+            Kunde inte ladda omdömen. Försök igen senare.
+          </p>
+        )}
+
+        {!reviewsLoading && !reviewError && (
+          <ReviewList reviews={reviewData?.reviews ?? []} />
+        )}
       </div>
     </div>
   );
