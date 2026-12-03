@@ -19,3 +19,8 @@ __MACOSX/
 
 # Tool caches
 .vite/
+
+dist-analysis/
+.sonda/
+
+/src/data/generated/

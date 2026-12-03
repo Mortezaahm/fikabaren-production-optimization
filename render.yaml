@@ -2,16 +2,64 @@ services:
   - type: web
     name: fikabaren
     runtime: static
+    # Production branch
+    branch: main
+    autoDeployTrigger: commit
+    # Build configuration
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
+    # React Router SPA fallback
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
+
+    # HTTP caching policies
     headers:
-      - path: /*
+      - path: /
         name: Cache-Control
-        value: no-store, no-cache, must-revalidate
-      - path: /*
-        name: Pragma
         value: no-cache
+
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+
+      - path: /meny
+        name: Cache-Control
+        value: no-cache
+
+      - path: /meny/*
+        name: Cache-Control
+        value: no-cache
+
+      - path: /om-oss
+        name: Cache-Control
+        value: no-cache
+
+      - path: /kontakt
+        name: Cache-Control
+        value: no-cache
+
+      - path: /varukorg
+        name: Cache-Control
+        value: no-cache
+
+      # Hashed Vite assets: cache for one year
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+
+      # Images: cache for one day
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=86400
+
+      # Favicon: cache for one day
+      - path: /favicon.png
+        name: Cache-Control
+        value: public, max-age=86400
+
+      # Tracker script: cache for one day
+      - path: /js/*
+        name: Cache-Control
+        value: public, max-age=86400
