@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "npm run generate:reviews",
     "build": "vite build",
+    "prebuild": "npm run generate:reviews",
     "preview": "vite preview",
-    "analyze": "vite build --mode analyze"
+    "analyze": "vite build --mode analyze",
+    "preanalyze": "npm run generate:reviews",
+    "generate:reviews": "node scripts/generate-review-data.mjs"
   },
   "engines": {
     "node": ">=20.19"
