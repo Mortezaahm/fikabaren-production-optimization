@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
             Sonda({
               gzip: true,
               brotli: true,
+              deep: true,
             }),
           ]
         : []),
@@ -20,20 +21,12 @@ export default defineConfig(({ mode }) => {
 
     build: {
       outDir: isAnalyze ? "dist-analysis" : "dist",
-      minify: false,
-      cssMinify: false,
-      cssCodeSplit: false,
-      assetsInlineLimit: 0,
+      minify: "oxc",
+      cssMinify: "lightningcss",
+      cssCodeSplit: true,
+      assetsInlineLimit: 4096,
 
       sourcemap: isAnalyze,
-
-      rollupOptions: {
-        output: {
-          entryFileNames: "assets/[name].js",
-          chunkFileNames: "assets/[name].js",
-          assetFileNames: "assets/[name][extname]",
-        },
-      },
     },
   };
 });
