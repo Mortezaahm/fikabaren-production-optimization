@@ -1,25 +1,32 @@
-import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
-import Icon from './Icon'
+import { useState } from "react";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+import Icon from "./Icon";
 
 export default function Header() {
-  const [open, setOpen] = useState(false)
-  const { count } = useCart()
-  const navigate = useNavigate()
+  const [open, setOpen] = useState(false);
+  const { count } = useCart();
 
   return (
     <div className="header">
       <div className="header-inner">
-        <div className="logo" onClick={() => navigate('/')}>
-          <img src="/images/logo.png" />
-        </div>
+        <Link to="/" className="logo" aria-label="Fikabaren – till startsidan">
+          <img src="/images/logo.png" alt="Fikabaren" />
+        </Link>
 
-        <div className={`nav ${open ? 'nav-open' : ''}`}>
-          <NavLink to="/" end onClick={() => setOpen(false)}>Hem</NavLink>
-          <NavLink to="/meny" onClick={() => setOpen(false)}>Meny</NavLink>
-          <NavLink to="/om-oss" onClick={() => setOpen(false)}>Om oss</NavLink>
-          <NavLink to="/kontakt" onClick={() => setOpen(false)}>Kontakt</NavLink>
+        <div className={`nav ${open ? "nav-open" : ""}`}>
+          <NavLink to="/" end onClick={() => setOpen(false)}>
+            Hem
+          </NavLink>
+          <NavLink to="/meny" onClick={() => setOpen(false)}>
+            Meny
+          </NavLink>
+          <NavLink to="/om-oss" onClick={() => setOpen(false)}>
+            Om oss
+          </NavLink>
+          <NavLink to="/kontakt" onClick={() => setOpen(false)}>
+            Kontakt
+          </NavLink>
         </div>
 
         <div className="header-actions">
@@ -28,10 +35,10 @@ export default function Header() {
             {count > 0 && <span className="cart-count">{count}</span>}
           </Link>
           <button className="menu-toggle" onClick={() => setOpen(!open)}>
-            <Icon name={open ? 'X' : 'Menu'} size={24} />
+            <Icon name={open ? "X" : "Menu"} size={24} />
           </button>
         </div>
       </div>
     </div>
-  )
+  );
 }
