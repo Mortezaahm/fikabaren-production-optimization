@@ -24,11 +24,23 @@ const team = [
   {
     name: "Birgitta Lind",
     role: "Grundare & bagare",
-    image: "/images/about/team-1.png",
+    image: "/images/optimized/about/team-1.webp",
   },
-  { name: "Jonas Ek", role: "Konditor", image: "/images/about/team-2.png" },
-  { name: "Amira Haddad", role: "Barista", image: "/images/about/team-3.png" },
-  { name: "Pelle Sundin", role: "Kafévärd", image: "/images/about/team-4.png" },
+  {
+    name: "Jonas Ek",
+    role: "Konditor",
+    image: "/images/optimized/about/team-2.webp",
+  },
+  {
+    name: "Amira Haddad",
+    role: "Barista",
+    image: "/images/optimized/about/team-3.webp",
+  },
+  {
+    name: "Pelle Sundin",
+    role: "Kafévärd",
+    image: "/images/optimized/about/team-4.webp",
+  },
 ];
 
 const years = ["2019", "2020", "2021", "2022", "2023", "2024", "2025"];
@@ -37,7 +49,7 @@ export default function About() {
   return (
     <div className="page">
       <div className="page-title">Om Fikabaren</div>
-      <img src="/images/about/interior.png" className="about-hero" />
+      <img src="/images/optimized/about/interior.webp" className="about-hero" />
 
       <div className="about-text">
         <p>
