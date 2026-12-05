@@ -45,7 +45,11 @@ export default function Home() {
       </div>
 
       <div className="section split">
-        <img src="/images/about/interior.png" className="split-img" />
+        <img
+          src="/images/optimized/about/interior.webp"
+          className="split-img"
+          alt="Interiören på Fikabaren med sittplatser och bord för gäster"
+        />
         <div>
           <h3>Ett vardagsrum för hela kvarteret</h3>
           <p>
@@ -61,7 +65,13 @@ export default function Home() {
         <h3>Från vårt Instagram</h3>
         <div className="gallery">
           {products.slice(0, 8).map((p) => (
-            <img key={p.id} src={p.image} />
+            <img
+              key={p.id}
+              src={p.image}
+              alt={`${p.name} från Fikabaren`}
+              width="800"
+              height="600"
+            />
           ))}
         </div>
       </div>

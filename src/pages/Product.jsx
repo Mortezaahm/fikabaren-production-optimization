@@ -81,7 +81,13 @@ export default function Product() {
         <Icon name="ArrowLeft" size={16} /> Tillbaka
       </Link>
       <div className="product">
-        <img src={product.image} className="product-img" />
+        <img
+          src={product.image}
+          className="product-img"
+          alt={product.name}
+          width="800"
+          height="600"
+        />
         <div className="product-info">
           <div className="page-title">{product.name}</div>
           <div className="muted">
