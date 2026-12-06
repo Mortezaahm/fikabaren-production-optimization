@@ -281,6 +281,7 @@ h5 {
 
 .card-img {
   width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -341,6 +342,7 @@ h5 {
 
 .gallery img {
   width: 100%;
+  height: auto;
   display: block;
   border-radius: 8px;
 }
@@ -457,6 +459,7 @@ textarea {
 
 .product-img {
   width: 100%;
+  height: auto;
   border-radius: 16px;
 }
 
@@ -504,7 +507,9 @@ textarea {
 
 .team-member img {
   width: 100%;
+  height: auto;
   border-radius: 50%;
+  display: block;
 }
 
 .team-member {
@@ -570,7 +575,9 @@ textarea {
 
 .cart-img {
   width: 80px;
+  height: auto;
   border-radius: 8px;
+  display: block;
 }
 
 .cart-name {

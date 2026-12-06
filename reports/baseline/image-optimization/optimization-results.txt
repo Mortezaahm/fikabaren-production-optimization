@@ -1,0 +1,46 @@
+# Image Optimization – Results
+
+Project: Fikabaren
+Branch: performance/image-optimization
+
+## 1. Objective
+
+Reduce image file sizes to improve website loading performance while maintaining visual quality.
+
+## 2. Tools and methods
+
+- Sharp – Node.js image processing library
+- WebP – Modern image format
+- Image resizing to match intended display dimensions
+- Compression quality: 80
+- Compression effort: 6
+
+## 3. Optimization settings
+
+| Image category | Target width | Format |
+|---|---:|---|
+| Hero | 1920px | WebP |
+| Interior | 1200px | WebP |
+| Team | 600px | WebP |
+| Products | 800px | WebP |
+
+Original images were preserved. Optimized images were saved in `public/images/optimized/`.
+
+## 4. Results
+
+Images processed: 18
+
+| Measurement | Result |
+|---|---:|
+| Original total size | 27.42 MB |
+| Optimized total size | 0.21 MB |
+| Space saved | 27.21 MB |
+| Total reduction | 99.2% |
+
+## 5. Conclusion
+
+The initial optimization successfully reduced the combined image file size by approximately 99.2%.
+
+The original images remain unchanged, allowing comparison and rollback if necessary.
+
+Visual quality should be verified before replacing the original image references in the application.
