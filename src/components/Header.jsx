@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import Icon from "./Icon";
 
@@ -8,13 +8,24 @@ export default function Header() {
   const { count } = useCart();
 
   return (
-    <div className="header">
+    <header className="header">
       <div className="header-inner">
         <Link to="/" className="logo" aria-label="Fikabaren – till startsidan">
-          <img src="/images/logo.png" alt="Fikabaren" />
+          <img
+            src="/images/logo.png"
+            alt="Fikabaren"
+            width="1600"
+            height="480"
+            loading="eager"
+            decoding="async"
+          />
         </Link>
 
-        <div className={`nav ${open ? "nav-open" : ""}`}>
+        <nav
+          id="primary-navigation"
+          className={`nav ${open ? "nav-open" : ""}`}
+          aria-label="Huvudmeny"
+        >
           <NavLink to="/" end onClick={() => setOpen(false)}>
             Hem
           </NavLink>
@@ -27,18 +38,30 @@ export default function Header() {
           <NavLink to="/kontakt" onClick={() => setOpen(false)}>
             Kontakt
           </NavLink>
-        </div>
+        </nav>
 
         <div className="header-actions">
-          <Link to="/varukorg" className="cart-link">
+          <Link
+            to="/varukorg"
+            className="cart-link"
+            aria-label={count > 0 ? `Varukorg, ${count} produkter` : "Varukorg"}
+          >
             <Icon name="ShoppingBag" size={22} />
             {count > 0 && <span className="cart-count">{count}</span>}
           </Link>
-          <button className="menu-toggle" onClick={() => setOpen(!open)}>
+
+          <button
+            type="button"
+            className="menu-toggle"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Stäng meny" : "Öppna meny"}
+            aria-expanded={open}
+            aria-controls="primary-navigation"
+          >
             <Icon name={open ? "X" : "Menu"} size={24} />
           </button>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

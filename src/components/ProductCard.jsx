@@ -7,7 +7,7 @@ export default function ProductCard({ product }) {
   const { add } = useCart();
 
   return (
-    <div className="card">
+    <article className="card">
       <Link to={`/meny/${product.id}`}>
         <img
           src={product.image}
@@ -15,21 +15,33 @@ export default function ProductCard({ product }) {
           alt={product.name}
           width="800"
           height="600"
+          loading="lazy"
+          decoding="async"
         />
       </Link>
+
       <div className="card-body">
-        <div className="card-title">{product.name}</div>
+        <h3 className="card-title">{product.name}</h3>
+
         <p className="card-desc">{product.description}</p>
+
         <div className="card-footer">
           <span className="price">{formatPrice(product.price)}</span>
-          <div className="btn btn-icon" onClick={() => add(product.id)}>
+
+          <button
+            type="button"
+            className="btn btn-icon"
+            onClick={() => add(product.id)}
+            aria-label={`Lägg till ${product.name} i varukorgen`}
+          >
             <Icon name="Plus" size={18} />
-          </div>
+          </button>
         </div>
+
         <Link to={`/meny/${product.id}`} className="read-more">
           Läs mer
         </Link>
       </div>
-    </div>
+    </article>
   );
 }

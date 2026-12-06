@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=block");
-
 :root {
   --brown: #6b4226;
   --brown-light: #c7a17a;
@@ -15,8 +13,9 @@
   box-sizing: border-box;
 }
 
-*:focus {
-  outline: none;
+*:focus-visible {
+  outline: 3px solid var(--brown);
+  outline-offset: 3px;
 }
 
 html,
@@ -26,7 +25,7 @@ body {
 }
 
 body {
-  font-family: "Lato", "Open Sans", sans-serif;
+  font-family: "Lato", sans-serif;
   background: var(--cream);
   color: var(--text);
   line-height: 1.6;
@@ -48,6 +47,13 @@ h5,
   color: var(--brown);
 }
 
+h2 {
+  font-family: "Playfair Display", serif;
+  color: var(--brown);
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
 h3 {
   font-size: 2rem;
   margin: 0 0 0.5rem;
@@ -63,12 +69,29 @@ h5 {
   margin: 2rem 0 1rem;
 }
 
+.page > .section h2 {
+  font-size: 1.6rem;
+  margin: 2rem 0 1rem;
+}
+
 .muted {
   color: var(--muted);
 }
 
 .small {
   font-size: 0.85rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- Header ---------- */
@@ -86,15 +109,19 @@ h5 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1.5rem;
+  padding: 0.9rem 1.5rem;
 }
 
 .logo {
+  display: flex;
+  align-items: center;
   cursor: pointer;
 }
 
 .logo img {
   height: 48px;
+  width: auto;
+  display: block;
 }
 
 .nav {
@@ -145,6 +172,14 @@ h5 {
   cursor: pointer;
 }
 
+.menu-group h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin: 2rem 0 1rem;
+}
+
 /* ---------- Promo ---------- */
 .promo {
   background: var(--accent);
@@ -156,6 +191,10 @@ h5 {
 }
 
 .promo-close {
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
   position: absolute;
   right: 1rem;
   top: 0.8rem;
@@ -181,8 +220,10 @@ h5 {
 .hero-title {
   font-family: "Pacifico", cursive;
   font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 400;
   color: var(--white);
   line-height: 1.2;
+  margin: 0;
 }
 
 .hero-text {
@@ -197,6 +238,9 @@ h5 {
   align-items: center;
   gap: 0.5rem;
   cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
   border-radius: 999px;
   padding: 0.8rem 1.8rem;
   font-weight: 700;
@@ -220,6 +264,9 @@ h5 {
 }
 
 .btn-icon {
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
   width: 36px;
   height: 36px;
   padding: 0;
@@ -245,6 +292,9 @@ h5 {
 .page-title {
   font-size: 2.6rem;
   font-weight: 700;
+  font-family: "Playfair Display", serif;
+  color: var(--brown);
+  margin: 0;
 }
 
 .intro {
@@ -296,6 +346,7 @@ h5 {
 .card-title {
   font-size: 1.3rem;
   font-weight: 700;
+  margin-bottom: 0.25rem;
 }
 
 .card-desc {
@@ -331,6 +382,8 @@ h5 {
 
 .split-img {
   width: 100%;
+  height: auto;
+  display: block;
   border-radius: 16px;
 }
 
@@ -383,6 +436,11 @@ h5 {
   margin-bottom: 4rem;
 }
 
+.newsletter h3 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
 .newsletter h4 {
   margin-top: 0;
 }
@@ -392,6 +450,12 @@ h5 {
   gap: 0.75rem;
   justify-content: center;
   flex-wrap: wrap;
+}
+
+.newsletter-form button {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 input,
@@ -408,6 +472,18 @@ textarea {
 
 ::placeholder {
   color: #d3c6b6;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- Menu ---------- */
@@ -429,12 +505,16 @@ textarea {
 }
 
 .chip {
+  appearance: none;
+  border: 1px solid transparent;
   padding: 0.4rem 1rem;
   border-radius: 999px;
   background: var(--white);
   color: var(--muted);
   cursor: pointer;
+  font-family: inherit;
   font-size: 0.9rem;
+  line-height: normal;
 }
 
 .chip-active {
@@ -475,8 +555,10 @@ textarea {
 /* ---------- About ---------- */
 .about-hero {
   width: 100%;
+  height: auto;
+  display: block;
   border-radius: 16px;
-  margin: 1.5rem 0;
+  margin: 1.5rem 0 3rem;
 }
 
 .about-text {
@@ -496,6 +578,8 @@ textarea {
   background: var(--white);
   padding: 1.5rem;
   border-radius: 16px;
+  position: relative;
+  height: 320px;
 }
 
 .team {
@@ -517,8 +601,15 @@ textarea {
 }
 
 .team-name {
+  font-family: "Lato", sans-serif;
+  font-size: 1rem;
   font-weight: 700;
-  margin-top: 0.75rem;
+  margin: 0.75rem 0 0.25rem;
+  color: var(--brown);
+}
+
+.team-member p {
+  margin: 0;
 }
 
 /* ---------- Contact ---------- */
@@ -591,6 +682,10 @@ textarea {
 }
 
 .remove {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
   color: var(--muted);
   cursor: pointer;
 }
@@ -610,13 +705,20 @@ textarea {
 
 .footer .muted,
 .footer a {
-  color: #9c7a62;
+  color: var(--white);
+}
+
+.footer a:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .footer-title {
   color: var(--white);
   font-size: 1.2rem;
-  margin-bottom: 0.5rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem;
 }
 
 .footer-grid {
