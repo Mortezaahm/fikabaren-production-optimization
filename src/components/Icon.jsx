@@ -57,7 +57,10 @@ const Icons = {
 };
 
 // Generisk ikonkomponent så att vi kan skriva <Icon name="Coffee" />
+// Updated the return statement to include aria-hidden and focusable attributes for accessibility
 export default function Icon({ name, size = 20, ...props }) {
   const Component = Icons[name] || Icons.HelpCircle;
-  return <Component size={size} {...props} />;
+  return (
+    <Component size={size} aria-hidden="true" focusable="false" {...props} />
+  );
 }

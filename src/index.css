@@ -4,7 +4,7 @@
   --cream: #f8f1e7;
   --beige: #efe3d0;
   --text: #4a3b30;
-  --muted: #b4a594;
+  --muted: #75604f;
   --accent: #e8a87c;
   --white: #fffdf9;
 }
@@ -33,7 +33,7 @@ body {
 }
 
 a {
-  color: var(--brown-light);
+  color: var(--brown);
   text-decoration: none;
 }
 
@@ -183,7 +183,7 @@ h5 {
 /* ---------- Promo ---------- */
 .promo {
   background: var(--accent);
-  color: white;
+  color: var(--text);
   text-align: center;
   padding: 0.9rem 2.5rem;
   font-size: 0.95rem;
@@ -254,7 +254,7 @@ h5 {
 
 .btn-primary {
   background: var(--accent);
-  color: white;
+  color: var(--text);
 }
 
 .btn-small {
@@ -365,7 +365,7 @@ h5 {
 
 .price {
   font-weight: 700;
-  color: var(--brown-light);
+  color: var(--brown);
 }
 
 .price.big {
@@ -735,16 +735,16 @@ textarea {
 }
 
 .open {
-  color: #8fb886;
+  color: #c5e1b8;
 }
 
 .closed {
-  color: #d98880;
+  color: #f2b9b2;
 }
 
 .copyright {
   text-align: center;
-  color: #9c7a62;
+  color: var(--white);
   font-size: 0.8rem;
   margin-top: 2rem;
 }
