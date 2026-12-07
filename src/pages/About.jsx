@@ -48,16 +48,19 @@ const years = ["2019", "2020", "2021", "2022", "2023", "2024", "2025"];
 export default function About() {
   return (
     <div className="page">
-      <div className="page-title">Om Fikabaren</div>
+      <h1 className="page-title">Om Fikabaren</h1>
+
       <img
         src="/images/optimized/about/interior.webp"
         className="about-hero"
         alt="Interiören på Fikabaren med sittplatser och bord för gäster"
         width="1200"
         height="800"
+        loading="lazy"
+        decoding="async"
       />
 
-      <div className="about-text">
+      <section className="about-text">
         <p>
           Fikabaren startades 1998 av Birgitta Lind i en gammal mjölkbutik. Det
           som började med en ugn och tre sorters bullar har vuxit till ett av
@@ -68,55 +71,84 @@ export default function About() {
           ska ta sig tid för. Därför har vi inga take away-muggar i plast och vi
           skänker allt som blir över till det lokala härbärget.
         </p>
-      </div>
+      </section>
 
-      <h3>Fikabaren i siffror</h3>
-      <div className="charts">
-        <div className="chart">
-          <Bar
-            data={{
-              labels: years,
-              datasets: [
-                {
-                  label: "Bakade kanelbullar (tusental)",
-                  data: [42, 38, 51, 64, 71, 80, 92],
-                  backgroundColor: "#c7a17a",
-                },
-              ],
-            }}
-          />
-        </div>
-        <div className="chart">
-          <Line
-            data={{
-              labels: years,
-              datasets: [
-                {
-                  label: "Koppar kaffe per dag",
-                  data: [180, 120, 210, 260, 300, 320, 355],
-                  borderColor: "#6b4226",
-                },
-              ],
-            }}
-          />
-        </div>
-      </div>
+      <section>
+        <h2>Fikabaren i siffror</h2>
 
-      <h3>Vi som jobbar här</h3>
-      <div className="team">
-        {team.map((m) => (
-          <div key={m.name} className="team-member">
-            <img
-              src={m.image}
-              alt={`${m.name}, ${m.role} på Fikabaren`}
-              width="600"
-              height="600"
+        <div className="charts">
+          <div className="chart">
+            <Bar
+              data={{
+                labels: years,
+                datasets: [
+                  {
+                    label: "Bakade kanelbullar (tusental)",
+                    data: [42, 38, 51, 64, 71, 80, 92],
+                    backgroundColor: "#c7a17a",
+                  },
+                ],
+              }}
+              options={{
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    labels: {
+                      generateLabels: undefined,
+                    },
+                  },
+                },
+              }}
+              role="img"
+              aria-label="Stapeldiagram över bakade kanelbullar mellan 2019 och 2025. Antalet ökade från 42 till 92 tusen."
             />
-            <div className="team-name">{m.name}</div>
-            <div className="muted">{m.role}</div>
           </div>
-        ))}
-      </div>
+
+          <div className="chart">
+            <Line
+              data={{
+                labels: years,
+                datasets: [
+                  {
+                    label: "Koppar kaffe per dag",
+                    data: [180, 120, 210, 260, 300, 320, 355],
+                    borderColor: "#6b4226",
+                  },
+                ],
+              }}
+              options={{
+                responsive: true,
+                maintainAspectRatio: false,
+              }}
+              role="img"
+              aria-label="Linjediagram över koppar kaffe per dag mellan 2019 och 2025. Antalet ökade från 180 till 355 koppar per dag."
+            />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Vi som jobbar här</h2>
+
+        <div className="team">
+          {team.map((m) => (
+            <article key={m.name} className="team-member">
+              <img
+                src={m.image}
+                alt={`${m.name}, ${m.role} på Fikabaren`}
+                width="600"
+                height="600"
+                loading="eager"
+                decoding="async"
+              />
+
+              <h3 className="team-name">{m.name}</h3>
+              <p className="muted">{m.role}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

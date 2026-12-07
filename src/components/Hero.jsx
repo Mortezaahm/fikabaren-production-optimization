@@ -1,8 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function Hero() {
-  const navigate = useNavigate();
-
   return (
     <div
       className="hero"
@@ -12,13 +10,15 @@ export default function Hero() {
         <h1 className="hero-title animate__animated animate__fadeInUp">
           Välkommen till Fikabaren
         </h1>
+
         <p className="hero-text">
           Nybakat, nybryggt och alltid lika mysigt. Slå dig ner för en riktig
           svensk fika.
         </p>
-        <div className="btn btn-primary" onClick={() => navigate("/meny")}>
+
+        <Link to="/meny" className="btn btn-primary">
           Se menyn
-        </div>
+        </Link>
       </div>
     </div>
   );

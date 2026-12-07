@@ -1,25 +1,47 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 export default function Newsletter() {
-  const [email, setEmail] = useState('')
-  const [done, setDone] = useState(false)
+  const [email, setEmail] = useState("");
+  const [done, setDone] = useState(false);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    if (email.trim()) {
+      setDone(true);
+    }
+  }
 
   return (
     <div className="newsletter">
-      <h4>Få veckans bakverk i inkorgen</h4>
+      <h3>Få veckans bakverk i inkorgen</h3>
+
       {done ? (
-        <p>Tack! Vi hör av oss snart.</p>
+        <p role="status" aria-live="polite">
+          Tack! Vi hör av oss snart.
+        </p>
       ) : (
-        <div className="newsletter-form">
+        <form className="newsletter-form" onSubmit={handleSubmit}>
+          <label htmlFor="newsletter-email" className="visually-hidden">
+            Din e-postadress
+          </label>
+
           <input
-            tabIndex={1}
-            placeholder="Din e-postadress"
+            id="newsletter-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="namn@exempel.se"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            required
           />
-          <div className="btn btn-primary" onClick={() => email && setDone(true)}>Prenumerera</div>
-        </div>
+
+          <button type="submit" className="btn btn-primary">
+            Prenumerera
+          </button>
+        </form>
       )}
     </div>
-  )
+  );
 }

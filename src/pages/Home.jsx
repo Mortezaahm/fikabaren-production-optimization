@@ -19,17 +19,17 @@ export default function Home() {
     <div>
       <Hero />
 
-      <div className="section intro">
-        <h3>Bakat med kärlek sedan 1998</h3>
+      <section className="section intro">
+        <h2>Bakat med kärlek sedan 1998</h2>
         <p className="lead">
           Fikabaren är ett litet hantverksbageri mitt i stan. Vi bakar på
           riktigt smör, mal vår egen kardemumma och brygger kaffe från ett
           lokalt rosteri. Varmt välkommen in!
         </p>
-      </div>
+      </section>
 
-      <div className="section">
-        <h3>Veckans favoriter</h3>
+      <section className="section">
+        <h2>Veckans favoriter</h2>
         <p className="muted">
           Utvalda av våra gäster baserat på {reviewSummary.totalReviews}{" "}
           recensioner.
@@ -40,29 +40,33 @@ export default function Home() {
           ))}
         </div>
         <Link to="/meny" className="read-more">
-          Läs mer
+          Se hela menyn
         </Link>
-      </div>
+      </section>
 
-      <div className="section split">
+      <section className="section split">
         <img
           src="/images/optimized/about/interior.webp"
           className="split-img"
           alt="Interiören på Fikabaren med sittplatser och bord för gäster"
+          width="1200"
+          height="800"
+          loading="lazy"
+          decoding="async"
         />
         <div>
-          <h3>Ett vardagsrum för hela kvarteret</h3>
+          <h2>Ett vardagsrum för hela kvarteret</h2>
           <p>
             Hos oss får du gärna sitta kvar. Med 40 sittplatser, gratis wifi och
             påtår på bryggkaffet har Fikabaren blivit ett andra vardagsrum för
             både studenter, barnfamiljer och pensionärer.
           </p>
-          <Link to="/om-oss">Läs mer</Link>
+          <a href="/om-oss">Läs mer om Fikabaren</a>
         </div>
-      </div>
+      </section>
 
-      <div className="section">
-        <h3>Från vårt Instagram</h3>
+      <section className="section">
+        <h2>Från vårt Instagram</h2>
         <div className="gallery">
           {products.slice(0, 8).map((p) => (
             <img
@@ -71,19 +75,21 @@ export default function Home() {
               alt={`${p.name} från Fikabaren`}
               width="800"
               height="600"
+              loading="lazy"
+              decoding="async"
             />
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="section">
-        <h3>Det här säger våra gäster</h3>
+      <section className="section">
+        <h2>Det här säger våra gäster</h2>
         <ReviewList reviews={reviewSummary.latestReviews} />
-      </div>
+      </section>
 
-      <div className="section">
+      <section className="section">
         <Newsletter />
-      </div>
+      </section>
     </div>
   );
 }
