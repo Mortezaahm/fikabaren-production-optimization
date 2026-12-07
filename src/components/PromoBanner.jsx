@@ -8,7 +8,6 @@ export default function PromoBanner() {
   return (
     <aside
       className="promo animate__animated animate__fadeInDown"
-      role="status"
       aria-label="Veckans erbjudande"
     >
       <span>

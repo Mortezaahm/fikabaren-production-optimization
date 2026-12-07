@@ -38,7 +38,11 @@ export default function ProductCard({ product }) {
           </button>
         </div>
 
-        <Link to={`/meny/${product.id}`} className="read-more">
+        <Link
+          to={`/meny/${product.id}`}
+          className="read-more"
+          aria-label={`Läs mer om ${product.name}`}
+        >
           Läs mer
         </Link>
       </div>

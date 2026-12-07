@@ -139,7 +139,7 @@ export default function About() {
                 alt={`${m.name}, ${m.role} på Fikabaren`}
                 width="600"
                 height="600"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
 

@@ -40,7 +40,7 @@ export default function Home() {
           ))}
         </div>
         <Link to="/meny" className="read-more">
-          Läs mer
+          Se hela menyn
         </Link>
       </section>
 
@@ -61,7 +61,7 @@ export default function Home() {
             påtår på bryggkaffet har Fikabaren blivit ett andra vardagsrum för
             både studenter, barnfamiljer och pensionärer.
           </p>
-          <Link to="/om-oss">Läs mer</Link>
+          <a href="/om-oss">Läs mer om Fikabaren</a>
         </div>
       </section>
 

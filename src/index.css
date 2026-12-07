@@ -158,7 +158,7 @@ h5 {
   top: -8px;
   right: -10px;
   background: var(--accent);
-  color: white;
+  color: var(--text);
   font-size: 0.7rem;
   border-radius: 999px;
   padding: 0 6px;
@@ -259,8 +259,8 @@ h5 {
 
 .btn-small {
   padding: 0.4rem 1.2rem;
-  background: var(--brown-light);
-  color: white;
+  background: var(--brown);
+  color: var(--white);
 }
 
 .btn-icon {
@@ -471,7 +471,7 @@ textarea {
 }
 
 ::placeholder {
-  color: #d3c6b6;
+  color: var(--muted);
 }
 
 .visually-hidden {
@@ -518,7 +518,7 @@ textarea {
 }
 
 .chip-active {
-  background: var(--brown-light);
+  background: var(--brown);
   color: var(--white);
 }
 
@@ -634,7 +634,7 @@ textarea {
 
 .success {
   background: #e3f1df;
-  color: #8fb886;
+  color: #426b3c;
   padding: 1rem 1.5rem;
   border-radius: 10px;
 }
