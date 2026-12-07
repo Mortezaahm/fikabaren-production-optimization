@@ -127,3 +127,20 @@ The following checks were performed:
 - Review of heading hierarchy and semantic HTML on the Home page.
 - Browser zoom at 200% on Home, Menu and Contact; no unexpected overflow or horizontal scrolling was observed.
 - Visual verification of the updated contrast-sensitive components.
+
+### axe DevTools Accessibility Testing
+
+Performed automated accessibility scans using **axe DevTools**, with WCAG 2.1 AA selected.
+
+The following pages and states were tested:
+
+| Page / State             | Automatic issues |
+| :----------------------- | ---------------: |
+| Home                     |            **0** |
+| Home – Mobile navigation |            **0** |
+| About                    |            **0** |
+| Contact                  |            **0** |
+
+No automatic accessibility issues were detected across the tested pages and states.
+
+Axe DevTools was used alongside Lighthouse and manual accessibility testing to provide additional accessibility verification.
