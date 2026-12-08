@@ -1,0 +1,182 @@
+[
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_44_58.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_44_58.report.json",
+    "summary": {
+      "performance": 0.81,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_45_13.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_45_13.report.json",
+    "summary": {
+      "performance": 0.83,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_45_26.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_45_26.report.json",
+    "summary": {
+      "performance": 0.82,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_45_53.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_45_53.report.json",
+    "summary": {
+      "performance": 0.79,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/om-oss",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_46_06.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_46_06.report.json",
+    "summary": {
+      "performance": 0.77,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/om-oss",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_46_20.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_46_20.report.json",
+    "summary": {
+      "performance": 0.77,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/om-oss",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_46_33.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_46_33.report.json",
+    "summary": {
+      "performance": 0.78,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/om-oss",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_46_47.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_46_47.report.json",
+    "summary": {
+      "performance": 0.78,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/kontakt",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_47_13.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_47_13.report.json",
+    "summary": {
+      "performance": 0.89,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.91
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/kontakt",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_47_43.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_47_43.report.json",
+    "summary": {
+      "performance": 0.89,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.91
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/kontakt",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_47_58.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_47_58.report.json",
+    "summary": {
+      "performance": 0.88,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.91
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/kontakt",
+    "isRepresentativeRun": false,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_48_13.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_48_13.report.json",
+    "summary": {
+      "performance": 0.89,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.91
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_45_39.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com--2026_12_08_10_45_39.report.json",
+    "summary": {
+      "performance": 0.79,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/om-oss",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_47_00.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-om_oss-2026_12_08_10_47_00.report.json",
+    "summary": {
+      "performance": 0.78,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren-3u6u.onrender.com/kontakt",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_47_28.report.html",
+    "jsonPath": "C:\\Users\\46737\\Documents\\ITHögskolan\\Software-Life-Cycle\\Grupp-arbete\\fikabaren\\reports\\lighthouse-ci\\fikabaren_3u6u_onrender_com-kontakt-2026_12_08_10_47_28.report.json",
+    "summary": {
+      "performance": 0.89,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.91
+    }
+  }
+]

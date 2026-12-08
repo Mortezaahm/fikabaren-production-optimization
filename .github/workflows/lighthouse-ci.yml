@@ -1,0 +1,139 @@
+name: Lighthouse CI
+
+on:
+  # Run manually after a production deployment.
+  workflow_dispatch:
+
+  # Automatically detect new production deployments.
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+
+# Prevent overlapping production measurements.
+concurrency:
+  group: lighthouse-production
+  cancel-in-progress: false
+
+jobs:
+  lighthouse:
+    name: Measure deployed production
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+
+      # Render must have deployed this exact commit before Lighthouse runs.
+      - name: Check production deployment
+        id: deployment
+        shell: bash
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+          PRODUCTION_URL: https://fikabaren-3u6u.onrender.com
+        run: |
+          echo "expected_commit=$EXPECTED_COMMIT" >> "$GITHUB_OUTPUT"
+
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            max_attempts=1
+          else
+            max_attempts=30
+          fi
+
+          for attempt in $(seq 1 "$max_attempts"); do
+            marker_json=$(curl -fsS \
+              --max-time 10 \
+              -H "Cache-Control: no-cache" \
+              "${PRODUCTION_URL}/deployment-info.json?commit=${EXPECTED_COMMIT}" \
+              2>/dev/null || true)
+
+            deployed_commit=$(printf '%s' "$marker_json" |
+              jq -r '.commit // empty' 2>/dev/null || true)
+
+            if [ "$deployed_commit" = "$EXPECTED_COMMIT" ]; then
+              echo "ready=true" >> "$GITHUB_OUTPUT"
+              echo "Production deployment confirmed: $deployed_commit"
+              exit 0
+            fi
+
+            echo "Production is not ready for commit $EXPECTED_COMMIT (attempt $attempt/$max_attempts)."
+
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+              break
+            fi
+
+            sleep 30
+          done
+
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            echo "::notice::Production deployment is not ready yet. The next scheduled check will retry."
+            exit 0
+          fi
+
+          echo "::error::Timed out waiting for the expected production deployment."
+          exit 1
+
+      # Remember which production commit has already been measured.
+      - name: Restore Lighthouse measurement state
+        id: lighthouse-state
+        if: steps.deployment.outputs.ready == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: .lhci-state
+          key: lighthouse-production-${{ steps.deployment.outputs.expected_commit }}
+
+      - name: Skip already measured deployment
+        if: steps.deployment.outputs.ready == 'true' && steps.lighthouse-state.outputs.cache-hit == 'true'
+        run: echo "This production commit has already been measured."
+
+      - name: Setup Node.js
+        if: steps.deployment.outputs.ready == 'true' && steps.lighthouse-state.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.deployment.outputs.ready == 'true' && steps.lighthouse-state.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - name: Run Lighthouse CI
+        if: steps.deployment.outputs.ready == 'true' && steps.lighthouse-state.outputs.cache-hit != 'true'
+        env:
+          LHCI_OUTPUT_DIR: ./reports/lighthouse-ci
+        run: |
+          rm -rf "$LHCI_OUTPUT_DIR"
+          mkdir -p "$LHCI_OUTPUT_DIR"
+          npx lhci autorun
+
+      # Keep each successful measurement accessible from GitHub Actions.
+      - name: Upload Lighthouse reports
+        if: steps.deployment.outputs.ready == 'true' && steps.lighthouse-state.outputs.cache-hit != 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-production-${{ steps.deployment.outputs.expected_commit }}
+          path: reports/lighthouse-ci/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Record successful measurement
+        if: steps.deployment.outputs.ready == 'true' && steps.lighthouse-state.outputs.cache-hit != 'true'
+        env:
+          DEPLOYED_COMMIT: ${{ steps.deployment.outputs.expected_commit }}
+        run: |
+          mkdir -p .lhci-state
+          printf '%s\n' "$DEPLOYED_COMMIT" > .lhci-state/commit.txt
+
+      - name: Save Lighthouse measurement state
+        if: steps.deployment.outputs.ready == 'true' && steps.lighthouse-state.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .lhci-state
+          key: lighthouse-production-${{ steps.deployment.outputs.expected_commit }}
