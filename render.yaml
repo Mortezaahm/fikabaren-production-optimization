@@ -6,7 +6,7 @@ services:
     branch: main
     autoDeployTrigger: checksPass
     # Build configuration
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci && npm run build && node scripts/write-deployment-info.mjs
     staticPublishPath: dist
     # React Router SPA fallback
     routes:
@@ -41,6 +41,10 @@ services:
         value: no-cache
 
       - path: /varukorg
+        name: Cache-Control
+        value: no-cache
+
+      - path: /deployment-info.json
         name: Cache-Control
         value: no-cache
 

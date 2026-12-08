@@ -24,3 +24,6 @@ dist-analysis/
 .sonda/
 
 /src/data/generated/
+
+# Lighthouse CI temporary files
+.lighthouseci/
