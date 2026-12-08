@@ -5,12 +5,12 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PromoBanner from "./components/PromoBanner";
 import CookieBanner from "./components/CookieBanner";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Menu from "./pages/Menu";
+import Product from "./pages/Product";
 
 // lazy-loaded pages for code splitting
-const Home = lazy(() => import("./pages/Home"));
-const Menu = lazy(() => import("./pages/Menu"));
-const Product = lazy(() => import("./pages/Product"));
-const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Cart = lazy(() => import("./pages/Cart"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -29,7 +29,7 @@ export default function App() {
       <PromoBanner />
       <Header />
 
-      <div className="content">
+      <main className="content">
         <Suspense
           fallback={
             <div className="page" role="status">
@@ -47,7 +47,8 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
-      </div>
+      </main>
+
       <Footer />
       <CookieBanner />
     </div>

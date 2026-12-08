@@ -20,6 +20,7 @@ export default function Menu() {
       (p.name.toLowerCase().includes(query.toLowerCase()) ||
         p.description.toLowerCase().includes(query.toLowerCase())),
   );
+
   if (sort === "price-asc") filtered = sortBy(filtered, "price");
   if (sort === "price-desc") filtered = reverse(sortBy(filtered, "price"));
   if (sort === "popular")
@@ -29,13 +30,20 @@ export default function Menu() {
 
   return (
     <div className="page">
-      <div className="page-title">Vår meny</div>
+      <h1 className="page-title">Vår meny</h1>
+
       <p className="muted">
         Allt bakas på plats varje morgon. Fråga personalen om allergener.
       </p>
 
       <div className="filters">
+        <label htmlFor="menu-search" className="visually-hidden">
+          Sök bland bakverk och drycker
+        </label>
+
         <input
+          id="menu-search"
+          type="search"
           className="search"
           placeholder="Sök bland bakverk och drycker..."
           value={input}
@@ -44,36 +52,50 @@ export default function Menu() {
             updateQuery(e.target.value);
           }}
         />
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+
+        <label htmlFor="menu-sort" className="visually-hidden">
+          Sortera produkter
+        </label>
+
+        <select
+          id="menu-sort"
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+        >
           <option value="popular">Populärast</option>
           <option value="price-asc">Pris: lägst först</option>
           <option value="price-desc">Pris: högst först</option>
         </select>
       </div>
 
-      <div className="chips">
+      <div className="chips" role="group" aria-label="Filtrera efter kategori">
         {["alla", ...Object.keys(categories)].map((c) => (
-          <div
+          <button
             key={c}
+            type="button"
             className={`chip ${category === c ? "chip-active" : ""}`}
+            aria-pressed={category === c}
             onClick={() => setCategory(c)}
           >
             {c === "alla" ? "Alla" : categories[c]}
-          </div>
+          </button>
         ))}
       </div>
 
-      {filtered.length === 0 && <p>Inga produkter matchade din sökning.</p>}
+      {filtered.length === 0 && (
+        <p role="status">Inga produkter matchade din sökning.</p>
+      )}
 
       {Object.keys(grouped).map((cat) => (
-        <div key={cat} className="menu-group">
-          <h4>{categories[cat]}</h4>
+        <section key={cat} className="menu-group">
+          <h2>{categories[cat]}</h2>
+
           <div className="grid">
             {grouped[cat].map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
-        </div>
+        </section>
       ))}
     </div>
   );

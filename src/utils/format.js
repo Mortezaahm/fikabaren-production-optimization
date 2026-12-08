@@ -1,5 +1,5 @@
 import moment from "moment";
-import "moment/locale/sv";
+import "moment/dist/locale/sv.js";
 import { capitalize } from "lodash-es";
 
 moment.locale("sv");
@@ -16,11 +16,14 @@ export const today = () => capitalize(moment().format("dddd"));
 export const isOpenNow = () => {
   const now = moment();
   const day = now.isoWeekday();
+
   const open = moment()
     .hour(day >= 6 ? 9 : 7)
     .minute(0);
+
   const close = moment()
     .hour(day >= 6 ? 17 : 19)
     .minute(0);
+
   return now.isBetween(open, close);
 };
