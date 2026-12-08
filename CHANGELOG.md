@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Infrastructure
+
+- Documented the authenticated Render GitHub App integration required for automatic deployments.
+
 # Changelog
 
 All notable changes to Fikabaren are documented in this file.
