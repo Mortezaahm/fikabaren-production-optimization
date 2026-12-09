@@ -39,7 +39,42 @@ Images are converted to WebP using quality 80 and effort 6.
 | Space saved           |                27.21 MB |
 | Reduction             | **Approximately 99.2%** |
 
-## 2. Accessibility improvements
+## 2. Performance and delivery improvements
+
+### Render-blocking resources
+
+- Added `defer` to the jQuery script so it no longer blocks HTML parsing.
+- Changed Google Fonts loading to use asynchronous stylesheet loading.
+- Kept the local CSS stylesheet as a render-blocking resource because it is required to render the page correctly.
+
+### Responsive hero image
+
+- Generated a smaller mobile version of the hero image using Sharp (1200 px wide).
+- Used a `<picture>` element and media query to select the appropriate image.
+- Added matching responsive preload rules in `index.html` to avoid preloading the wrong image.
+- Preserved the same visual appearance on mobile and desktop.
+
+### Mobile Lighthouse results
+
+The following results were recorded using Lighthouse in mobile mode with simulated throttling with cache disabled.
+
+| Metric                   | Baseline | Optimized local build |
+| :----------------------- | -------: | --------------------: |
+| Performance              |       51 |                **93** |
+| Accessibility            |       42 |               **100** |
+| Best Practices           |      100 |               **100** |
+| SEO                      |       73 |                    75 |
+| First Contentful Paint   |    5.5 s |             **2.1 s** |
+| Largest Contentful Paint |   16.6 s |             **2.9 s** |
+| Total Blocking Time      |   350 ms |             **10 ms** |
+| Cumulative Layout Shift  |    0.085 |                 **0** |
+| Speed Index              |    5.5 s |             **2.1 s** |
+
+The optimized local build improved the Performance score by 42 points compared with the baseline run. These are individual Lighthouse runs, so results may vary. The optimized result was measured locally using the production build and still needs final verification on the deployed version.
+
+The baseline and optimized measurements were taken at different stages of the work. They demonstrate the observed improvement but should not be treated as a controlled benchmark.
+
+## 3. Accessibility improvements
 
 ### Document and viewport
 
@@ -95,11 +130,16 @@ The intended WCAG AA contrast targets are at least **4.5:1 for normal text** and
 - Reviewed image alternative text on product and gallery images.
 - Used eager loading for important above-the-fold images, including the main About page image.
 - Used lazy loading for images further down the page.
-- Kept the hero image as a CSS background because it is decorative and the page's welcome message is provided as text.
+- Implemented the decorative hero image as an HTML `<img>` with
+  empty alt text and `aria-hidden="true"`.
+- Prioritized the hero image with eager loading and high fetch priority.
+- Added responsive hero image delivery: mobile devices receive a
+  smaller WebP image, while desktop devices use the larger version.
+- Kept the same visual crop across mobile and desktop layouts.
 - Reviewed semantic elements including `header`, `nav`, `main`, `section`, `article` and `footer`.
 - Reviewed the Home page heading hierarchy: one main `h1`, section `h2` headings and product `h3` headings.
 
-## 3. Testing and results
+## 4. Testing and results
 
 ### Lighthouse Accessibility
 
@@ -145,7 +185,7 @@ No automatic accessibility issues were detected across the tested pages and stat
 
 Axe DevTools was used alongside Lighthouse and manual accessibility testing to provide additional accessibility verification.
 
-## 4. Bundle Analysis and Dependency Optimization
+## 5. Bundle Analysis and Dependency Optimization
 
 ### Problem
 
@@ -225,7 +265,7 @@ The analysis process also established a repeatable way to inspect future bundle 
 
 Route-level code splitting and lazy loading are documented separately in the next section.
 
-## 5. Code Splitting and Lazy Loading
+## 6. Code Splitting and Lazy Loading
 
 ### Problem
 
@@ -313,7 +353,7 @@ Together with the earlier dependency optimizations, this improved the applicatio
 
 The implementation was verified through a successful production build and Sonda bundle analysis.
 
-## 6. Rendering Optimization and Initial Resource Loading
+## 7. Rendering Optimization and Initial Resource Loading
 
 ### Problem
 
@@ -403,7 +443,7 @@ Deferring the tracking script, using native DOM readiness handling and establish
 
 Together, these changes make the initial rendering path more deliberate and reduce avoidable work before the page becomes ready for users.
 
-## 7. HTTP Caching and Asset Delivery
+## 8. HTTP Caching and Asset Delivery
 
 ### Problem
 
@@ -507,7 +547,7 @@ Production response headers and Cloudflare cache status were inspected to verify
 
 This improves repeat-visit resource delivery, reduces unnecessary requests to the origin and provides a more efficient caching strategy for the optimized production application.
 
-## 8. Compression and CDN
+## 9. Compression and CDN
 
 ### Problem
 
@@ -603,7 +643,7 @@ Using managed compression and CDN delivery avoided the need for additional appli
 
 These platform capabilities provide an efficient delivery foundation for the optimized frontend, while the actual performance improvements are evaluated separately through the Baseline and Production Lighthouse measurements.
 
-## 9. GitHub Actions and Production Deployment
+## 10. GitHub Actions and Production Deployment
 
 ### Problem
 
@@ -654,7 +694,7 @@ GitHub Actions and Render provide an automated build and production deployment w
 
 Version-controlled deployment configuration, automatic builds and deployment commit verification make the process more reliable and easier to troubleshoot.
 
-## 10. Lighthouse CI and Automated Performance Measurement
+## 11. Lighthouse CI and Automated Performance Measurement
 
 ### Problem
 
