@@ -28,10 +28,10 @@ export default function Header() {
       <div className="header-inner">
         <Link to="/" className="logo" aria-label="Fikabaren – till startsidan">
           <img
-            src="/images/logo.png"
+            src="/images/optimized/logo.webp"
             alt="Fikabaren"
-            width="1600"
-            height="480"
+            width="320"
+            height="96"
             loading="eager"
             decoding="async"
           />

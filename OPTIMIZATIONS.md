@@ -9,17 +9,14 @@ This document records the image optimization and accessibility improvements made
 - Added an image optimization script at `scripts/optimize-images.js`.
 - Used **Sharp** to resize source images and convert them to WebP.
 - Generated optimized images in `public/images/optimized/`.
-- Updated the application to use the optimized images:
-  - Hero image
-  - About page interior and team images
-  - Product images
+- Updated the application to use optimized images for the hero, logo, interior, team portraits and products.
 - Kept the original source images in place.
 - Added or reviewed image `alt` text and intrinsic `width` and `height` attributes where appropriate.
 - Used lazy loading for below-the-fold images and eager loading for important above-the-fold images.
 
 ### Optimization settings
 
-The script processes 18 images:
+The main script processes 18 images:
 
 | Image type     | Maximum width |
 | :------------- | ------------: |
@@ -30,6 +27,13 @@ The script processes 18 images:
 
 Images are converted to WebP using quality 80 and effort 6.
 
+Additional image delivery improvements:
+
+- Generated 400px product image variants from the existing optimized WebP images.
+- Used `srcSet` and `sizes` to let the browser select an appropriate product image size.
+- Created a smaller mobile hero image and used responsive image sources for mobile and desktop.
+- Optimized the logo to WebP at 320 × 96 pixels.
+
 ### Results
 
 | Measurement           |                  Result |
@@ -39,42 +43,7 @@ Images are converted to WebP using quality 80 and effort 6.
 | Space saved           |                27.21 MB |
 | Reduction             | **Approximately 99.2%** |
 
-## 2. Performance and delivery improvements
-
-### Render-blocking resources
-
-- Added `defer` to the jQuery script so it no longer blocks HTML parsing.
-- Changed Google Fonts loading to use asynchronous stylesheet loading.
-- Kept the local CSS stylesheet as a render-blocking resource because it is required to render the page correctly.
-
-### Responsive hero image
-
-- Generated a smaller mobile version of the hero image using Sharp (1200 px wide).
-- Used a `<picture>` element and media query to select the appropriate image.
-- Added matching responsive preload rules in `index.html` to avoid preloading the wrong image.
-- Preserved the same visual appearance on mobile and desktop.
-
-### Mobile Lighthouse results
-
-The following results were recorded using Lighthouse in mobile mode with simulated throttling with cache disabled.
-
-| Metric                   | Baseline | Optimized local build |
-| :----------------------- | -------: | --------------------: |
-| Performance              |       51 |                **93** |
-| Accessibility            |       42 |               **100** |
-| Best Practices           |      100 |               **100** |
-| SEO                      |       73 |                    75 |
-| First Contentful Paint   |    5.5 s |             **2.1 s** |
-| Largest Contentful Paint |   16.6 s |             **2.9 s** |
-| Total Blocking Time      |   350 ms |             **10 ms** |
-| Cumulative Layout Shift  |    0.085 |                 **0** |
-| Speed Index              |    5.5 s |             **2.1 s** |
-
-The optimized local build improved the Performance score by 42 points compared with the baseline run. These are individual Lighthouse runs, so results may vary. The optimized result was measured locally using the production build and still needs final verification on the deployed version.
-
-The baseline and optimized measurements were taken at different stages of the work. They demonstrate the observed improvement but should not be treated as a controlled benchmark.
-
-## 3. Accessibility improvements
+## 2. Accessibility improvements
 
 ### Document and viewport
 
@@ -97,11 +66,6 @@ Changes included:
 - Changed product price text to `var(--brown)`.
 - Lightened the footer's open and closed status colors.
 - Changed footer copyright text to `var(--white)`.
-- Changed the small cookie button background to `var(--brown)` to improve contrast with white text.
-- Changed cart count text to `var(--text)` on the accent background.
-- Changed active category filter background to `var(--brown)` while retaining white text.
-- Improved success message text contrast using a darker green.
-- Changed input placeholder text to use `var(--muted)`.
 
 The intended WCAG AA contrast targets are at least **4.5:1 for normal text** and **3:1 for large text**. Lighthouse no longer reported contrast failures after these changes.
 
@@ -118,9 +82,6 @@ The intended WCAG AA contrast targets are at least **4.5:1 for normal text** and
 
 - Added or reviewed accessible labels for icon-only controls, including the cart, mobile menu and promo close button.
 - Updated the shared `Icon` component so decorative Lucide icons use `aria-hidden="true"` and `focusable="false"`.
-- Added descriptive accessible names to product detail links using each product's name.
-- Improved visible link descriptions on the Home page so links communicate their destinations.
-- Removed the incompatible `role="status"` from the promotional banner while retaining its semantic `aside` element and accessible label.
 - Checked the Chrome accessibility tree and confirmed that the cart link exposes the name "Varukorg" and the mobile menu button exposes its label and expanded state.
 
 ### Forms, images and page structure
@@ -128,32 +89,40 @@ The intended WCAG AA contrast targets are at least **4.5:1 for normal text** and
 - Reviewed the Contact form's labels, required fields and email validation.
 - Tested empty, invalid-email and valid form submissions.
 - Reviewed image alternative text on product and gallery images.
-- Used eager loading for important above-the-fold images, including the main About page image.
-- Used lazy loading for images further down the page.
-- Implemented the decorative hero image as an HTML `<img>` with
-  empty alt text and `aria-hidden="true"`.
-- Prioritized the hero image with eager loading and high fetch priority.
-- Added responsive hero image delivery: mobile devices receive a
-  smaller WebP image, while desktop devices use the larger version.
-- Kept the same visual crop across mobile and desktop layouts.
+- Implemented the decorative hero image as an HTML image with empty alt text and `aria-hidden="true"`.
 - Reviewed semantic elements including `header`, `nav`, `main`, `section`, `article` and `footer`.
 - Reviewed the Home page heading hierarchy: one main `h1`, section `h2` headings and product `h3` headings.
 
-## 4. Testing and results
+## 3. Testing and results
 
 ### Lighthouse Accessibility
 
 The initial Home page accessibility score was **85**.
 
-After the changes, all three pages achieved a Lighthouse Accessibility score of **100 in three consecutive runs each**. Additional Lighthouse runs after the final review fixes also returned 100 on all three pages.
+After the changes, all three pages achieved a Lighthouse Accessibility score of **100 in three consecutive runs each**.
 
-| Page    | Route      | Final score |
-| :------ | :--------- | ----------: |
-| Home    | `/`        |     **100** |
-| About   | `/om-oss`  |     **100** |
-| Contact | `/kontakt` |     **100** |
+| Page    | Route      | Final score | Runs |
+| :------ | :--------- | ----------: | ---: |
+| Home    | `/`        |     **100** |  3/3 |
+| About   | `/om-oss`  |     **100** |  3/3 |
+| Contact | `/kontakt` |     **100** |  3/3 |
 
-The final Lighthouse reports showed no remaining Best Practices warnings for the reviewed ARIA role and identical-link checks.
+The final Home report showed 23 passed audits and no reported contrast, viewport zoom or document-language failures.
+
+### Lighthouse Performance
+
+A mobile Lighthouse test on the local production build reported:
+
+| Metric                   | Result |
+| :----------------------- | -----: |
+| Performance              | **91** |
+| First Contentful Paint   |  2.1 s |
+| Largest Contentful Paint |  3.2 s |
+| Total Blocking Time      |  20 ms |
+| Cumulative Layout Shift  |  0.001 |
+| Speed Index              |  2.1 s |
+
+The image delivery audit no longer listed the product images. The remaining recommendation concerned the logo, with estimated savings of approximately 6.2 KiB.
 
 ### Manual checks
 
@@ -166,7 +135,7 @@ The following checks were performed:
 - Review of image alternatives and decorative icons.
 - Review of heading hierarchy and semantic HTML on the Home page.
 - Browser zoom at 200% on Home, Menu and Contact; no unexpected overflow or horizontal scrolling was observed.
-- Visual verification of the updated contrast-sensitive components.
+- Visual checks of optimized logo and product images on the local site.
 
 ### axe DevTools Accessibility Testing
 

@@ -11,6 +11,8 @@ export default function ProductCard({ product }) {
       <Link to={`/meny/${product.id}`}>
         <img
           src={product.image}
+          srcSet={`${product.image.replace(".webp", "-400.webp")} 400w, ${product.image} 800w`}
+          sizes="(max-width: 600px) 100vw, 364px"
           className="card-img"
           alt={product.name}
           width="800"
