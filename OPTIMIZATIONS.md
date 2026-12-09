@@ -33,6 +33,9 @@ Additional image delivery improvements:
 - Used `srcSet` and `sizes` to let the browser select an appropriate product image size.
 - Created a smaller mobile hero image and used responsive image sources for mobile and desktop.
 - Optimized the logo to WebP at 320 × 96 pixels.
+- Improved the About page interior image by adding responsive 400px and 800px WebP variants alongside the original 1200px image.
+- Set the interior image to eager loading with high fetch priority because Lighthouse identified it as the LCP image.
+- Added an explicit `aspect-ratio: 3 / 2` to reserve image space and address the unsized image warning.
 
 ### Results
 
