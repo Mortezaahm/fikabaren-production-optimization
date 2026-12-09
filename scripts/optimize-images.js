@@ -119,6 +119,32 @@ async function main() {
     totalOptimized += optimizedStats.size;
   }
 
+  // Generate smaller responsive product images
+  console.log("\nGenerating smaller product images...");
+
+  for (const file of productFiles.filter((file) =>
+    /\.(png|jpe?g)$/i.test(file),
+  )) {
+    const name = path.parse(file).name;
+
+    const input = path.join(outputDirectory, "products", `${name}.webp`);
+
+    const output = path.join(outputDirectory, "products", `${name}-400.webp`);
+
+    await sharp(input)
+      .resize({
+        width: 400,
+        withoutEnlargement: true,
+      })
+      .webp({
+        quality: 80,
+        effort: 6,
+      })
+      .toFile(output);
+
+    console.log(`Created: ${name}-400.webp`);
+  }
+
   const totalSaved = totalOriginal - totalOptimized;
   const totalReduction = (totalSaved / totalOriginal) * 100;
 
