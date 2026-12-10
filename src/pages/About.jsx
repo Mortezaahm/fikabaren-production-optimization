@@ -64,7 +64,7 @@ export default function About() {
     /images/optimized/about/interior-800.webp 800w,
     /images/optimized/about/interior.webp 1200w
   "
-        sizes="(max-width: 600px) 88vw, 364px"
+        sizes="(max-width: 600px) 88vw, (max-width: 1252px) 92vw, 1152px"
       />
 
       <section className="about-text">
