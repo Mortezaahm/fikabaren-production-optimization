@@ -58,10 +58,10 @@ services:
         name: Cache-Control
         value: public, max-age=2592000
 
-      # Favicon: cache for one day
+      # Favicon: cache for 30 days
       - path: /favicon.png
         name: Cache-Control
-        value: public, max-age=86400
+        value: public, max-age=2592000
 
       # Tracker script: cache for one day
       - path: /js/*
