@@ -51,13 +51,20 @@ export default function About() {
       <h1 className="page-title">Om Fikabaren</h1>
 
       <img
-        src="/images/optimized/about/interior.webp"
         className="about-hero"
         alt="Interiören på Fikabaren med sittplatser och bord för gäster"
         width="1200"
         height="800"
-        loading="lazy"
+        loading="eager"
+        fetchPriority="high"
         decoding="async"
+        src="/images/optimized/about/interior.webp"
+        srcSet="
+    /images/optimized/about/interior-400.webp 400w,
+    /images/optimized/about/interior-800.webp 800w,
+    /images/optimized/about/interior.webp 1200w
+  "
+        sizes="(max-width: 600px) 88vw, 364px"
       />
 
       <section className="about-text">
